@@ -1,0 +1,208 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource/press-start-2p/400.css";
+@import "@fontsource/vt323/400.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0;
+  --sq-navy: oklch(0.273 0.061 269);
+  --sq-ink: oklch(0.219 0.042 270.5);
+  --sq-tealdark: oklch(0.545 0.08 189.5);
+  --sq-gold: oklch(0.854 0.123 83.8);
+  --sq-teal: oklch(0.767 0.095 188.5);
+  --sq-pink: oklch(0.763 0.133 352);
+  --sq-cream: oklch(0.964 0.039 91.2);
+  --sq-lilac: oklch(0.705 0.146 295.6);
+  --sq-navy2: oklch(0.323 0.073 268.5);
+  --sq-navy3: oklch(0.371 0.082 268.6);
+  --sq-slate: oklch(0.57 0.056 271);
+  --sq-red: oklch(0.687 0.15 32.5);
+  /* Soft page palette, one tint per robot tile. */
+  --sq-tile-base: var(--sq-lilac);
+  --sq-tile-s1: var(--sq-cream);
+  --sq-tile-2a: var(--sq-pink);
+  --sq-tile-b1: var(--sq-teal);
+  --sq-tile-b2: oklch(0.805 0.085 300);
+  --sq-hi: oklch(1 0 0 / 22%);
+  --sq-dot: oklch(0.767 0.095 188.5 / 13%);
+  --background: var(--sq-navy);
+  --foreground: var(--sq-cream);
+  --card: var(--sq-navy2);
+  --card-foreground: var(--sq-cream);
+  --popover: var(--sq-navy2);
+  --popover-foreground: var(--sq-cream);
+  --primary: var(--sq-gold);
+  --primary-foreground: var(--sq-ink);
+  --secondary: var(--sq-teal);
+  --secondary-foreground: var(--sq-ink);
+  --muted: var(--sq-navy3);
+  --muted-foreground: oklch(0.85 0.04 260);
+  --accent: var(--sq-pink);
+  --accent-foreground: var(--sq-ink);
+  --destructive: var(--sq-red);
+  --destructive-foreground: var(--sq-ink);
+  --border: var(--sq-ink);
+  --input: var(--sq-ink);
+  --ring: var(--sq-gold);
+  --chart-1: var(--sq-teal);
+  --chart-2: var(--sq-gold);
+  --chart-3: var(--sq-pink);
+  --chart-4: var(--sq-lilac);
+  --chart-5: var(--sq-slate);
+  --sidebar: var(--sq-navy2);
+  --sidebar-foreground: var(--sq-cream);
+  --sidebar-primary: var(--sq-gold);
+  --sidebar-primary-foreground: var(--sq-ink);
+  --sidebar-accent: var(--sq-navy3);
+  --sidebar-accent-foreground: var(--sq-cream);
+  --sidebar-border: var(--sq-ink);
+  --sidebar-ring: var(--sq-gold);
+}
+
+@theme inline {
+  --color-navy: var(--sq-navy);
+  --color-ink: var(--sq-ink);
+  --color-tealdark: var(--sq-tealdark);
+  --color-gold: var(--sq-gold);
+  --color-teal: var(--sq-teal);
+  --color-pink: var(--sq-pink);
+  --color-cream: var(--sq-cream);
+  --color-lilac: var(--sq-lilac);
+  --color-navy2: var(--sq-navy2);
+  --color-navy3: var(--sq-navy3);
+  --color-slate: var(--sq-slate);
+  --color-coral: var(--sq-red);
+  --color-tile-base: var(--sq-tile-base);
+  --color-tile-s1: var(--sq-tile-s1);
+  --color-tile-2a: var(--sq-tile-2a);
+  --color-tile-b1: var(--sq-tile-b1);
+  --color-tile-b2: var(--sq-tile-b2);
+  --font-pixel: "Press Start 2P", monospace;
+  --font-vt: "VT323", monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    background-color: var(--sq-navy);
+    background-image: radial-gradient(var(--sq-dot) 1.2px, transparent 1.4px);
+    background-size: 24px 24px;
+    color: var(--color-foreground);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  :focus-visible { outline: 3px solid var(--sq-gold); outline-offset: 2px; }
+}
+
+/* Chunky pixel frame: ink border, hard shadow, top-left highlight */
+@utility px-frame {
+  border: 4px solid var(--sq-ink);
+  box-shadow: inset 3px 3px 0 var(--sq-hi), 6px 6px 0 var(--sq-ink), 0 0 0 2px var(--sq-tealdark);
+}
+@utility px-frame-sm {
+  border: 3px solid var(--sq-ink);
+  box-shadow: inset 2px 2px 0 var(--sq-hi), 3px 3px 0 var(--sq-ink);
+}
+@utility px-press {
+  transition: transform 80ms steps(2);
+  &:active { transform: translate(3px, 3px); box-shadow: inset 2px 2px 0 var(--sq-hi), 0 0 0 var(--sq-ink); }
+}
+@utility pixelated { image-rendering: pixelated; shape-rendering: crispEdges; }
+@utility step-bar { transition: width 420ms steps(7, end), height 420ms steps(7, end), transform 420ms steps(7, end), opacity 200ms steps(3); }
+@utility stripes {
+  background-image: repeating-linear-gradient(45deg, var(--sq-gold) 0 4px, oklch(0.7 0.12 75) 4px 7px);
+}
+
+@keyframes sq-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes sq-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes sq-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.sq-twinkle { animation: sq-twinkle 2.4s steps(3) infinite; }
+.sq-bob:hover, .sq-bob:focus-visible { animation: sq-bob 0.6s steps(2) infinite; }
+.sq-float { animation: sq-float 1.2s steps(2) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --sq-hi: transparent; --sq-dot: transparent; --muted-foreground: var(--sq-cream); }
+}
