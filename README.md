@@ -3,6 +3,7 @@
 Source of the interactive writeup for team SuperQ's White Circle Halo Competition entry (ft-gpt-oss track).
 
 - Live page: https://superq-halo-research-atlas.lovable.app/
+- Mirror on GitHub Pages: https://yiyu-tian.github.io/superq-halo-writeup/ (built by `.github/workflows/pages.yml` with `GITHUB_PAGES=1`)
 - Code and results: https://github.com/yiyu-tian/halo/tree/superq-submission
 - Model: https://huggingface.co/superq-halo/gpt-oss-20b-baxbench-b2
 
